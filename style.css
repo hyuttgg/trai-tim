@@ -1,0 +1,134 @@
+/* ============================================================
+   Heart Particles Animation — Stylesheet
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --clr-bg: #0a0008;
+  --clr-accent: #ff2d6b;
+  --clr-accent2: #ff6eb4;
+  --clr-glass: rgba(255, 45, 107, 0.08);
+  --clr-glass-border: rgba(255, 110, 180, 0.25);
+  --font-script: 'Dancing Script', cursive;
+  --font-body: 'Outfit', sans-serif;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--clr-bg);
+  font-family: var(--font-body);
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ── Canvas ── */
+#canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+/* ── UI Overlay ── */
+#ui-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem 1.5rem;
+}
+
+/* ── Title ── */
+#title-container {
+  text-align: center;
+  pointer-events: none;
+  animation: fadeInDown 1.2s cubic-bezier(.16,1,.3,1) both;
+}
+
+#main-title {
+  font-family: var(--font-script);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  color: #fff;
+  text-shadow:
+    0 0 20px var(--clr-accent),
+    0 0 60px var(--clr-accent2),
+    0 0 120px var(--clr-accent);
+  letter-spacing: 2px;
+  line-height: 1.1;
+}
+
+#subtitle {
+  margin-top: 0.5rem;
+  font-size: clamp(0.75rem, 1.5vw, 1rem);
+  color: rgba(255, 110, 180, 0.7);
+  font-weight: 300;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ── Controls ── */
+#controls {
+  display: flex;
+  gap: 1rem;
+  pointer-events: all;
+  animation: fadeInUp 1.2s cubic-bezier(.16,1,.3,1) both;
+}
+
+.ctrl-btn {
+  background: var(--clr-glass);
+  border: 1px solid var(--clr-glass-border);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 0.6rem 1.2rem;
+  border-radius: 100px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.3s, border-color 0.3s, transform 0.2s, box-shadow 0.3s;
+  user-select: none;
+}
+
+.ctrl-btn:hover {
+  background: rgba(255, 45, 107, 0.22);
+  border-color: var(--clr-accent2);
+  box-shadow: 0 0 18px rgba(255, 45, 107, 0.4);
+  transform: translateY(-2px);
+}
+
+.ctrl-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* ── Keyframes ── */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  #controls { flex-wrap: wrap; justify-content: center; }
+  .ctrl-btn { font-size: 0.75rem; padding: 0.5rem 0.9rem; }
+}
